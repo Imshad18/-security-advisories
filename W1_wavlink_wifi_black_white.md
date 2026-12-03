@@ -20,9 +20,42 @@ local network can run arbitrary shell commands on the device as root.
 | Attack vector | Network (device web interface, HTTP/HTTPS on ports 80/443) |
 | Authentication | Required. See "Authentication requirement" below. |
 | Privileges gained | root |
+| Fixed firmware | `M79X3D_V260828`, released 28 August 2026 |
+| Status | **Fixed by the vendor.** Confirmed in writing 4 September 2026. |
 
-Both firmware versions were obtained from the vendor download site and both
-contain the same defect. No fixed version is known.
+Both of the affected firmware versions were obtained from the vendor download
+site and both contain the same defect.
+
+## Patch status
+
+**This issue is fixed. Users should update.**
+
+| | |
+|---|---|
+| Fixed version | `M79X3D_V260828` |
+| Release date | 28 August 2026 |
+| Vendor confirmation | 4 September 2026, in writing |
+| Vendor firmware downloads | https://docs.wavlink.xyz/Firmware/?category=Indoor+Repeater&model=WL-WN579X3-D |
+
+The fix was verified independently by retesting the vendor's released image
+rather than taken on trust. In `M79X3D_V260828` the MAC validator enforces
+hexadecimal characters and colon separators in the correct positions, so the
+inverted-return bug described below no longer accepts malformed input.
+
+The retest was run with the known-vulnerable `M79X3D_V250402` image as a
+simultaneous positive control on the same harness, in the same session. Without
+that control, "no result on the new image" would be indistinguishable from a
+broken test setup.
+
+### Disclosure timeline
+
+| Date | Event |
+|---|---|
+| 11 August 2026 | Vulnerability confirmed with a working proof of concept |
+| 13 August 2026 | Vendor notified; advisory published |
+| 1 September 2026 | Vendor confirms the issue is fixed and new firmware released |
+| 4 September 2026 | Vendor confirms affected and fixed version strings in writing |
+| 28 August 2026 | Fixed firmware `M79X3D_V260828` released publicly |
 
 ## Technical description
 
